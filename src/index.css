@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+}
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --border: #e5e7eb;
+}
+
+.dark {
+  --background: #0a0b0e;
+  --foreground: #f4f6fa;
+  --border: #252a35;
+}
