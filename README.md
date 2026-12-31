@@ -4,7 +4,7 @@
 
 Briefo turns a vague client request into an editable brief that shows what is Confirmed, Unclear or Missing, with questions to ask the client.
 
-- **Live site:** https://atharva3116.github.io/Briefready/
+- **Live site:** https://atharva3116.github.io/Briefo/
 - **Team:** soloyolo
 - **Developer:** Atharva Gaikwad (leader, sole member)
 
