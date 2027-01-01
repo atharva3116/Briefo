@@ -5075,9 +5075,9 @@ Definition of done: Complete when all 5 pages are live on our domain, tested on 
         if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', toggleTheme);
 
         // Print / PDF
-        let lastPrintEventAt = 0;
+        let printEventFired = false;
         const markPrintFired = () => {
-          lastPrintEventAt = Date.now();
+          printEventFired = true;
           syncPrintMirrors();
         };
         window.addEventListener('beforeprint', markPrintFired);
@@ -5093,7 +5093,7 @@ Definition of done: Complete when all 5 pages are live on our domain, tested on 
         function downloadBriefPdf(reasonMsg) {
           try {
             const pdfBlob = buildBriefPdfBlob();
-            const slug = (state.projectTitle || 'briefo-brief').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            const slug = (state.projectTitle || 'briefo-brief').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48).replace(/-+$/, '');
             triggerDownload(pdfBlob, `${slug || 'briefo'}.pdf`);
             showToast(reasonMsg || 'Downloaded brief as PDF.');
           } catch {
@@ -5115,7 +5115,7 @@ Definition of done: Complete when all 5 pages are live on our domain, tested on 
             downloadBriefPdf('PDF downloaded (print preview is blocked inside embedded previews).');
             return;
           }
-          const beforeCall = Date.now();
+          printEventFired = false;
           try {
             window.print();
           } catch {
@@ -5123,7 +5123,7 @@ Definition of done: Complete when all 5 pages are live on our domain, tested on 
             return;
           }
           setTimeout(() => {
-            if (lastPrintEventAt < beforeCall) {
+            if (!printEventFired) {
               downloadBriefPdf('Print dialog blocked — downloaded PDF instead.');
             }
           }, 350);
